@@ -30,7 +30,7 @@ _DOWNLOAD_ATTEMPTS = 3
 _SERVER_ERROR_THRESHOLD = 500  # HTTP status codes >= this are retryable
 
 
-def _is_retryable_download_error(exc: Exception) -> bool:
+def _is_retryable_download_error(exc: BaseException) -> bool:
     """Return whether stamina should retry a failed download attempt."""
     if isinstance(exc, TimeoutError):
         return True
